@@ -1,0 +1,41 @@
+@startuml
+title Diagramme de séquence - Demande de devis
+
+actor Visiteur
+participant "Site RysoTech" as Site
+database "Base de données" as BD
+actor Administrateur as Admin
+
+Visiteur -> Site : Accéder au formulaire de devis
+Site --> Visiteur : Afficher le formulaire
+
+Visiteur -> Site : Remplir et envoyer le formulaire
+
+Site -> Site : Valider les données
+
+alt Données valides
+
+    Site -> BD : Enregistrer la demande
+    BD --> Site : Confirmation d'enregistrement
+
+    Site --> Visiteur : Confirmer l'envoi
+
+    Admin -> Site : Consulter les demandes
+    Site -> BD : Récupérer les demandes
+    BD --> Site : Liste des demandes
+
+    Site --> Admin : Afficher les demandes
+
+    Admin -> Site : Modifier le statut
+    Site -> BD : Mettre à jour le statut
+    BD --> Site : Confirmation
+
+    Site --> Admin : Statut mis à jour
+
+else Données invalides
+
+    Site --> Visiteur : Afficher les erreurs
+
+end
+
+@enduml

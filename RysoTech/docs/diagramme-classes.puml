@@ -1,0 +1,88 @@
+@startuml
+title Diagramme de classes - RysoTech
+
+skinparam classAttributeIconSize 0
+
+class User {
+    - id : int
+    - name : string
+    - email : string
+    - password : string
+    + login()
+    + logout()
+}
+
+class Service {
+    - id : int
+    - title : string
+    - description : text
+    - image : string
+    - is_published : boolean
+    + create()
+    + update()
+    + delete()
+}
+
+class Category {
+    - id : int
+    - name : string
+    - description : text
+    + create()
+    + update()
+    + delete()
+}
+
+class Project {
+    - id : int
+    - title : string
+    - description : text
+    - image : string
+    - technologies : text
+    - is_published : boolean
+    + create()
+    + update()
+    + delete()
+}
+
+class Message {
+    - id : int
+    - name : string
+    - email : string
+    - subject : string
+    - content : text
+    - status : string
+    + send()
+    + markAsRead()
+}
+
+class QuoteRequest {
+    - id : int
+    - name : string
+    - email : string
+    - phone : string
+    - description : text
+    - budget : decimal
+    - deadline : date
+    - status : string
+    + submit()
+    + updateStatus()
+}
+
+class Setting {
+    - id : int
+    - site_name : string
+    - email : string
+    - phone : string
+    - address : string
+    + update()
+}
+
+User "1" -- "0..*" Service : gère
+User "1" -- "0..*" Project : gère
+User "1" -- "0..*" Message : traite
+User "1" -- "0..*" QuoteRequest : traite
+User "1" -- "0..*" Setting : configure
+
+Category "1" -- "0..*" Project : contient
+
+@enduml

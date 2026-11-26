@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+
+actor Visiteur
+actor Administrateur
+
+rectangle "Site web RysoTech" {
+
+    usecase "Consulter l'accueil" as UC1
+    usecase "Consulter À propos" as UC2
+    usecase "Consulter les services" as UC3
+    usecase "Consulter le portfolio" as UC4
+    usecase "Consulter les détails d'un projet" as UC5
+    usecase "Consulter les coordonnées" as UC6
+    usecase "Envoyer un message" as UC7
+    usecase "Demander un devis" as UC8
+
+    usecase "S'authentifier" as UC9
+    usecase "Consulter le tableau de bord" as UC10
+    usecase "Gérer les services" as UC11
+    usecase "Gérer les catégories" as UC12
+    usecase "Gérer les projets" as UC13
+    usecase "Traiter les messages" as UC14
+    usecase "Traiter les demandes de devis" as UC15
+    usecase "Gérer les paramètres du site" as UC16
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Visiteur --> UC4
+Visiteur --> UC5
+Visiteur --> UC6
+Visiteur --> UC7
+Visiteur --> UC8
+
+Administrateur --> UC9
+Administrateur --> UC10
+Administrateur --> UC11
+Administrateur --> UC12
+Administrateur --> UC13
+Administrateur --> UC14
+Administrateur --> UC15
+Administrateur --> UC16
+
+UC10 .> UC9 : <<include>>
+UC11 .> UC9 : <<include>>
+UC12 .> UC9 : <<include>>
+UC13 .> UC9 : <<include>>
+UC14 .> UC9 : <<include>>
+UC15 .> UC9 : <<include>>
+UC16 .> UC9 : <<include>>
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+title Diagramme d'activité - Demande de devis
+
+start
+
+:Le visiteur accède au site;
+:Consulter les services;
+:Accéder au formulaire de devis;
+
+:Remplir le formulaire;
+:Envoyer la demande;
+
+:Vérifier les données;
+
+if (Données valides ?) then (Oui)
+
+    :Enregistrer la demande;
+    :Attribuer le statut "En attente";
+
+    :Afficher le message de confirmation;
+
+    :L'administrateur consulte la demande;
+
+    :Étudier la demande;
+
+    if (Demande acceptée ?) then (Oui)
+
+        :Modifier le statut "Acceptée";
+
+    else (Non)
+
+        :Modifier le statut "Refusée";
+
+    endif
+
+    :Contacter le prospect;
+
+else (Non)
+
+    :Afficher les erreurs;
+    :Corriger le formulaire;
+
+    :Renvoyer la demande;
+
+endif
+
+stop
+
+@enduml
