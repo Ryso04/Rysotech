@@ -28,7 +28,7 @@
     Devis
     @if ($pending > 0)<span class="rounded-full bg-amber-500 px-2 text-xs text-white">{{ $pending }}</span>@endif
 </a>
-                <span class="rounded px-3 py-2 text-slate-500">Paramètres (bientôt)</span>
+                <a href="{{ route('admin.settings.edit') }}" class="rounded px-3 py-2 hover:bg-slate-800">Paramètres</a>
                 <a href="{{ route('home') }}" target="_blank" class="rounded px-3 py-2 hover:bg-slate-800">Voir le site</a>
             </nav>
             <form method="POST" action="{{ route('admin.logout') }}" class="mt-6">

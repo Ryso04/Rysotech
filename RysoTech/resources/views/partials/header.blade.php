@@ -7,7 +7,7 @@
 
         <ul id="menu" class="hidden w-full flex-col gap-4 pt-4 text-sm font-medium md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pt-0">
             <li><a href="{{ route('home') }}" class="hover:text-blue-600">Accueil</a></li>
-            <li><a href="#" class="hover:text-blue-600">À propos</a></li>
+            <li><a href="{{ route('about') }}" class="hover:text-blue-600">À propos</a></li>
             <li><a href="{{ route('services') }}" class="hover:text-blue-600">Services</a></li>
             <li><a href="{{ route('portfolio') }}" class="hover:text-blue-600">Portfolio</a></li>
             <li><a href="{{ route('contact') }}" class="hover:text-blue-600">Contact</a></li>
