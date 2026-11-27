@@ -17,3 +17,18 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 
 Route::get('/devis', [QuoteController::class, 'create'])->name('quote');
 Route::post('/devis', [QuoteController::class, 'store'])->middleware('throttle:5,1')->name('quote.store');
+
+// Administration
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::resource('services', ServiceController::class)->except('show');
+Route::patch('services/{service}/toggle', [ServiceController::class, 'toggle'])->name('services.toggle');
+    });
+});

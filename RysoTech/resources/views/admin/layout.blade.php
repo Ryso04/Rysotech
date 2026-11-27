@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', 'Administration') | RysoTech Admin</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+    <div class="min-h-screen md:flex">
+        <aside class="bg-slate-900 p-4 text-sm text-slate-200 md:w-60">
+            <a href="{{ route('admin.dashboard') }}" class="block text-lg font-bold text-white">Ryso<span class="text-blue-400">Tech</span> Admin</a>
+            <nav class="mt-6 flex flex-wrap gap-2 md:flex-col">
+                <a href="{{ route('admin.dashboard') }}" class="rounded px-3 py-2 hover:bg-slate-800">Tableau de bord</a>
+                <a href="{{ route('admin.services.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Services</a>
+                <span class="rounded px-3 py-2 text-slate-500">Catégories (bientôt)</span>
+                <span class="rounded px-3 py-2 text-slate-500">Projets (bientôt)</span>
+                <span class="rounded px-3 py-2 text-slate-500">Messages (bientôt)</span>
+                <span class="rounded px-3 py-2 text-slate-500">Devis (bientôt)</span>
+                <span class="rounded px-3 py-2 text-slate-500">Paramètres (bientôt)</span>
+                <a href="{{ route('home') }}" target="_blank" class="rounded px-3 py-2 hover:bg-slate-800">Voir le site</a>
+            </nav>
+            <form method="POST" action="{{ route('admin.logout') }}" class="mt-6">
+                @csrf
+                <p class="mb-2 text-xs text-slate-400">{{ auth()->user()->email }}</p>
+                <button type="submit" class="w-full rounded bg-slate-700 px-3 py-2 hover:bg-slate-600">Se déconnecter</button>
+            </form>
+        </aside>
+
+        <main class="flex-1 p-6">
+            @include('partials.alerts')
+            @yield('content')
+        </main>
+    </div>
+</body>
+</html>
