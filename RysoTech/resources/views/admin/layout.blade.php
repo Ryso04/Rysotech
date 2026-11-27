@@ -16,8 +16,18 @@
                 <a href="{{ route('admin.services.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Services</a>
                 <a href="{{ route('admin.categories.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Catégories</a>
                 <a href="{{ route('admin.projects.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Projets</a>
-                <span class="rounded px-3 py-2 text-slate-500">Messages (bientôt)</span>
-                <span class="rounded px-3 py-2 text-slate-500">Devis (bientôt)</span>
+                @php
+    $unread = \App\Models\Message::whereNull('read_at')->count();
+    $pending = \App\Models\QuoteRequest::where('status', 'pending')->count();
+@endphp
+<a href="{{ route('admin.messages.index') }}" class="flex items-center justify-between rounded px-3 py-2 hover:bg-slate-800">
+    Messages
+    @if ($unread > 0)<span class="rounded-full bg-blue-600 px-2 text-xs text-white">{{ $unread }}</span>@endif
+</a>
+<a href="{{ route('admin.quote-requests.index') }}" class="flex items-center justify-between rounded px-3 py-2 hover:bg-slate-800">
+    Devis
+    @if ($pending > 0)<span class="rounded-full bg-amber-500 px-2 text-xs text-white">{{ $pending }}</span>@endif
+</a>
                 <span class="rounded px-3 py-2 text-slate-500">Paramètres (bientôt)</span>
                 <a href="{{ route('home') }}" target="_blank" class="rounded px-3 py-2 hover:bg-slate-800">Voir le site</a>
             </nav>

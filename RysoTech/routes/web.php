@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\QuoteRequestController;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/services', [PageController::class, 'services'])->name('services');
@@ -35,5 +37,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('categories', CategoryController::class)->except('show');
         Route::resource('projects', ProjectController::class)->except('show');
         Route::patch('projects/{project}/toggle', [ProjectController::class, 'toggle'])->name('projects.toggle');
+        Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
+        Route::patch('messages/{message}/read', [MessageController::class, 'toggleRead'])->name('messages.read');
+        Route::resource('quote-requests', QuoteRequestController::class)->only(['index', 'show']);
+        Route::patch('quote-requests/{quote_request}/status', [QuoteRequestController::class, 'updateStatus'])->name('quote-requests.status');
     });
 });
