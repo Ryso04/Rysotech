@@ -14,8 +14,8 @@
             <nav class="mt-6 flex flex-wrap gap-2 md:flex-col">
                 <a href="{{ route('admin.dashboard') }}" class="rounded px-3 py-2 hover:bg-slate-800">Tableau de bord</a>
                 <a href="{{ route('admin.services.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Services</a>
-                <span class="rounded px-3 py-2 text-slate-500">Catégories (bientôt)</span>
-                <span class="rounded px-3 py-2 text-slate-500">Projets (bientôt)</span>
+                <a href="{{ route('admin.categories.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Catégories</a>
+                <a href="{{ route('admin.projects.index') }}" class="rounded px-3 py-2 hover:bg-slate-800">Projets</a>
                 <span class="rounded px-3 py-2 text-slate-500">Messages (bientôt)</span>
                 <span class="rounded px-3 py-2 text-slate-500">Devis (bientôt)</span>
                 <span class="rounded px-3 py-2 text-slate-500">Paramètres (bientôt)</span>

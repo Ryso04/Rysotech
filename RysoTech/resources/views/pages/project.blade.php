@@ -10,6 +10,9 @@
         <p class="mt-4 text-sm font-medium text-blue-600">{{ $project->category->name }}</p>
     @endif
     <h1 class="mt-1 text-3xl font-bold text-slate-900">{{ $project->title }}</h1>
+    @if ($project->image)
+    <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" class="mt-6 w-full rounded-lg">
+    @endif
     <div class="mt-6 whitespace-pre-line text-slate-700">{{ $project->description }}</div>
     @if ($project->project_url)
         <a href="{{ $project->project_url }}" target="_blank" rel="noopener"
