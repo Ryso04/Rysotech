@@ -10,7 +10,7 @@ class QuoteRequest extends Model
 
     protected $fillable = [
         'name', 'email', 'phone', 'company',
-        'service', 'description', 'budget', 'status',
+        'service', 'description', 'budget', 'deadline', 'status',
     ];
 
     protected $casts = ['budget' => 'decimal:2'];

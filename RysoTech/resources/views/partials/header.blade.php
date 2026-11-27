@@ -10,8 +10,8 @@
             <li><a href="#" class="hover:text-blue-600">À propos</a></li>
             <li><a href="{{ route('services') }}" class="hover:text-blue-600">Services</a></li>
             <li><a href="{{ route('portfolio') }}" class="hover:text-blue-600">Portfolio</a></li>
-            <li><a href="#" class="hover:text-blue-600">Contact</a></li>
-            <li><a href="#" class="inline-block rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Demander un devis</a></li>
+            <li><a href="{{ route('contact') }}" class="hover:text-blue-600">Contact</a></li>
+            <li><a href="{{ route('quote') }}" class="inline-block rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Demander un devis</a></li>
         </ul>
     </nav>
 </header>
