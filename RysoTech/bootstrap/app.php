@@ -11,8 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
-    })
+    // Visiteur non connecté qui tente d'ouvrir l'admin : vers la page de connexion
+    $middleware->redirectGuestsTo(fn () => route('admin.login'));
+    // Admin déjà connecté qui ouvre la page de connexion : vers le tableau de bord
+    $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+})
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
