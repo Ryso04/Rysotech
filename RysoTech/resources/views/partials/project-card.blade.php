@@ -1,8 +1,7 @@
 <a href="{{ route('project', $project->slug) }}" class="block overflow-hidden rounded-lg border border-slate-200 hover:shadow-md">
     <div class="flex h-40 items-center justify-center bg-slate-100 text-sm text-slate-400">
         @if ($project->image)
-            <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" class="h-full w-full object-cover">
-        @else
+            <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" loading="lazy" class="h-full w-full object-cover">        @else
             Aperçu à venir
         @endif
     </div>

@@ -2,6 +2,9 @@
 
 @section('title', $project->title)
 @section('description', $project->summary ?? $project->title)
+@if ($project->image)
+    @section('og_image', asset('storage/'.$project->image))
+@endif
 
 @section('content')
 <article class="mx-auto max-w-3xl px-4 py-12">
