@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\ContactRequest;
 use App\Models\Message;
 use App\Models\Setting;
+use App\Mail\NewMessageNotification;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -18,7 +20,17 @@ public function show()
 
 public function store(ContactRequest $request)
 {
-    Message::create($request->safe()->except('website'));
+    $message = Message::create($request->safe()->except('website'));
+
+    $to = Setting::where('key', 'contact_email')->value('value');
+
+    if ($to) {
+        try {
+            Mail::to($to)->send(new NewMessageNotification($message));
+        } catch (\Throwable $e) {
+            report($e); // note l'erreur dans laravel.log sans bloquer le visiteur
+        }
+    }
 
     return redirect()->route('contact')
         ->with('success', 'Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.');

@@ -47,4 +47,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
     });
+
+    if (app()->isLocal()) {
+    Route::get('/apercu-email/message', fn () => new \App\Mail\NewMessageNotification(\App\Models\Message::latest()->firstOrFail()));
+    Route::get('/apercu-email/devis', fn () => new \App\Mail\NewQuoteNotification(\App\Models\QuoteRequest::latest()->firstOrFail()));
+}
 });
