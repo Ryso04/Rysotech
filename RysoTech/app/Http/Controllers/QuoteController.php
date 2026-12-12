@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreQuoteRequest;
 use App\Models\QuoteRequest;
 use App\Models\Service;
-use App\Mail\NewMessageNotification;
+use App\Models\Setting;
+use App\Mail\NewQuoteNotification;
+use Illuminate\Support\Facades\Mail;
 
 class QuoteController extends Controller
 {
